@@ -250,3 +250,305 @@ tr:hover {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--text-muted);
 }
+
+/* ===== Seletor de versão (manifest) ===== */
+.version-select {
+    background-color: var(--bg-color);
+    color: var(--neon-amber);
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 3px 6px;
+    margin-left: 6px;
+    max-width: 240px;
+}
+
+/* Rate limiter mensal */
+.rate-info {
+    margin-top: 8px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border-color);
+    padding-top: 6px;
+}
+
+/* ===== Catálogo de Empresas ===== */
+.catalog-section {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+}
+
+.catalog-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.catalog-controls input[type="search"],
+.catalog-controls select {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 8px 10px;
+}
+
+.catalog-controls input[type="search"] {
+    flex: 1 1 260px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.company-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.company-card:hover {
+    border-color: var(--neon-amber);
+}
+
+.company-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.company-ticker {
+    color: var(--neon-amber);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.company-name {
+    font-size: 1.05rem;
+    color: var(--text-main);
+}
+
+.company-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    font-size: 0.75rem;
+}
+
+.company-meta dt {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.65rem;
+}
+
+.company-meta dd {
+    color: var(--text-main);
+}
+
+.company-profile {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.company-products .meta-label {
+    display: block;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    margin-bottom: 4px;
+}
+
+.company-products ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.company-products li {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    color: var(--text-main);
+}
+
+.company-card-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 8px;
+    margin-top: auto;
+}
+
+.badge {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge-green { color: var(--neon-green); border-color: var(--neon-green); }
+.badge-red { color: var(--neon-red); border-color: var(--neon-red); }
+.badge-amber { color: var(--neon-amber); border-color: var(--neon-amber); }
+
+.text-muted { color: var(--text-muted); }
+
+/* ===== Análise Histórica ===== */
+.history-section {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+}
+
+.history-controls {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.control-group select {
+    background-color: var(--bg-color);
+    color: var(--neon-amber);
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 6px 8px;
+}
+
+.companies-picker {
+    flex: 1 1 300px;
+}
+
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    border: 1px solid var(--border-color);
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-muted);
+}
+
+.chip input {
+    display: none;
+}
+
+.chip-on {
+    color: var(--bg-color);
+    background-color: var(--neon-amber);
+    border-color: var(--neon-amber);
+    font-weight: bold;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+#history-table td, #history-table th {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.yoy {
+    font-size: 0.65rem;
+}
+
+/* Timeline de marcos */
+.timeline {
+    max-height: 420px;
+    overflow-y: auto;
+    border-left: 2px solid var(--border-color);
+    padding-left: 15px;
+    margin-left: 5px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--neon-amber);
+    box-shadow: 0 0 6px rgba(255, 191, 0, 0.6);
+}
+
+.timeline-year {
+    color: var(--neon-amber);
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.timeline-company {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    display: block;
+    margin: 2px 0;
+}
+
+.timeline-body p {
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+/* ===== Rodapé ===== */
+.site-footer {
+    grid-column: 1 / -1;
+    margin-top: 25px;
+    padding: 15px 5px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}

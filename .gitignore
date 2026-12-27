@@ -1,3 +1,7 @@
 .idea/
 .venv
+__pycache__/
+# Legado: dashboard_data.json não é mais gerado (substituído por snapshots
+# imutáveis em data/history/ + data/manifest.json). Mantém-se ignorado caso
+# alguém rode uma versão antiga do updater.
 dashboard_data.json

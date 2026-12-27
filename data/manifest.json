@@ -1,0 +1,55 @@
+{
+    "schema_version": "2.0",
+    "atualizado_em": "2026-12-27T21:11:22Z",
+    "MONTHLY_REQUEST_LIMIT": 30,
+    "convencao_ids": "Snapshot ISO 8601 UTC com dois-pontos substituidos por hifen para seguranca de filenames (AAAA-MM-DDTHH-MM-SSZ).",
+    "politica": "Snapshots em data/history/ sao imutaveis: nunca sobrescritos nem editados. O campo latest de cada dataset aponta para a versao mais recente.",
+    "rate_limiter": {
+        "monthly_request_limit": 30,
+        "ciclo": "2026-12",
+        "consumidas": 0,
+        "dias_no_ciclo": 31,
+        "intervalo_alvo_segundos": 89280,
+        "ultima_chamada": null,
+        "ultima_verificacao": "2026-12-27T21:11:22Z",
+        "registros": [
+            {
+                "timestamp": "2026-12-27T21:11:22Z",
+                "resultado": "seed",
+                "http_status": null,
+                "snapshot_id": "2026-12-27T21-11-22Z",
+                "detalhe": "Estado inicial do rate limiter mensal."
+            }
+        ]
+    },
+    "datasets": {
+        "dashboard": {
+            "latest_id": "2026-12-27T21-11-22Z",
+            "latest": "history/dashboard-2026-12-27T21-11-22Z.json",
+            "total_versoes": 1,
+            "versoes": [
+                {
+                    "id": "2026-12-27T21-11-22Z",
+                    "path": "history/dashboard-2026-12-27T21-11-22Z.json",
+                    "criado_em": "2026-12-27T21:11:22Z",
+                    "origem": "seed",
+                    "esquema": "2.0"
+                }
+            ]
+        },
+        "catalog": {
+            "latest_id": "2026-12-27T21-11-22Z",
+            "latest": "history/catalog-2026-12-27T21-11-22Z.json",
+            "total_versoes": 1,
+            "versoes": [
+                {
+                    "id": "2026-12-27T21-11-22Z",
+                    "path": "history/catalog-2026-12-27T21-11-22Z.json",
+                    "criado_em": "2026-12-27T21:11:22Z",
+                    "origem": "seed",
+                    "esquema": "2.0"
+                }
+            ]
+        }
+    }
+}

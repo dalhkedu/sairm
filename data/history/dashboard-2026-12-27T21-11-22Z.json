@@ -1,0 +1,49 @@
+{
+    "schema_version": "2.0",
+    "snapshot_id": "2026-12-27T21-11-22Z",
+    "metadata": {
+        "last_updated": "2026-12-27T21:11:22Z",
+        "last_updated_br": "27/12/2026 21:11 UTC",
+        "status": "MERCADO AO VIVO",
+        "origem": "seed"
+    },
+    "market_ticker": [
+        { "symbol": "NVDA", "price": 189.4, "change": "+2.31%" },
+        { "symbol": "AMD", "price": 164.2, "change": "-1.05%" },
+        { "symbol": "MSFT", "price": 468.9, "change": "+0.74%" },
+        { "symbol": "CEG", "price": 312.5, "change": "+3.12%" },
+        { "symbol": "VST", "price": 158.7, "change": "-0.48%" }
+    ],
+    "dashboard_metrics": {
+        "cer_current": 0.48,
+        "rci_current": 0.89,
+        "hsd_current": 24.5,
+        "energy_price": 128.4,
+        "cer_history": [0.62, 0.6, 0.58, 0.59, 0.55, 0.53, 0.54, 0.51, 0.5, 0.49, 0.5, 0.48],
+        "hsd_history_hardware": [12.1, 14.3, 15.8, 17.2, 19.5, 20.1, 21.8, 22.4, 23.9, 24.1, 24.8, 25.2],
+        "hsd_history_software": [11.8, 11.5, 11.9, 11.2, 10.8, 11.1, 10.5, 10.2, 10.6, 10.1, 9.9, 10.2],
+        "rci_data": [85.0, 89.0],
+        "energy_data": [1.2, 128.4]
+    },
+    "market_matrix": [
+        { "ticker": "NVDA", "company": "Nvidia Corp", "cat": "Infra", "impact": "Critico", "impact_class": "text-green", "risk": "Alto", "risk_class": "risk-high" },
+        { "ticker": "MSFT", "company": "Microsoft", "cat": "Cloud", "impact": "Alto", "impact_class": "text-green", "risk": "Medio", "risk_class": "risk-med" },
+        { "ticker": "CEG", "company": "Constellation", "cat": "Energia", "impact": "Estrutural", "impact_class": "text-green", "risk": "Baixo", "risk_class": "risk-low" },
+        { "ticker": "VST", "company": "Vistra Corp", "cat": "Energia", "impact": "Alto", "impact_class": "text-green", "risk": "Medio", "risk_class": "risk-med" },
+        { "ticker": "VRT", "company": "Vertiv Holdings", "cat": "Infra", "impact": "Estrutural", "impact_class": "text-green", "risk": "Baixo", "risk_class": "risk-low" },
+        { "ticker": "ANET", "company": "Arista Networks", "cat": "Redes", "impact": "Alto", "impact_class": "text-green", "risk": "Medio", "risk_class": "risk-med" },
+        { "ticker": "CRWV", "company": "CoreWeave", "cat": "Cloud GPU", "impact": "Alto (circular)", "impact_class": "text-amber", "risk": "Extremo", "risk_class": "risk-high" },
+        { "ticker": "CHGG", "company": "Chegg Inc", "cat": "EdTech", "impact": "Negativo", "impact_class": "text-red", "risk": "Extremo", "risk_class": "risk-high" },
+        { "ticker": "CNXC", "company": "Concentrix", "cat": "BPO", "impact": "Negativo secular", "impact_class": "text-red", "risk": "Alto", "risk_class": "risk-high" },
+        { "ticker": "EPAM", "company": "EPAM Systems", "cat": "Consultoria TI", "impact": "Negativo", "impact_class": "text-red", "risk": "Alto", "risk_class": "risk-high" },
+        { "ticker": "FVRR", "company": "Fiverr", "cat": "Gig Economy", "impact": "Misto/Negativo", "impact_class": "text-red", "risk": "Alto", "risk_class": "risk-high" },
+        { "ticker": "UPWK", "company": "Upwork", "cat": "Gig Economy", "impact": "Misto/Negativo", "impact_class": "text-red", "risk": "Alto", "risk_class": "risk-high" }
+    ],
+    "news_feed": [
+        { "time": "21:05", "tag": "ALERTA", "text": "HSBC reporta potencial buraco de financiamento de US$ 207 bi na OpenAI ate 2030." },
+        { "time": "20:40", "tag": "ENERGIA", "text": "Constellation confirma reativacao de Three Mile Island para fornecer energia a Microsoft." },
+        { "time": "19:12", "tag": "MACRO", "text": "MIT: 95% das empresas ainda nao veem retorno financeiro tangivel de investimentos em GenAI." },
+        { "time": "18:03", "tag": "SEMIS", "text": "Capex combinado dos hyperscalers pode ultrapassar US$ 400 bi ate 2027." },
+        { "time": "17:20", "tag": "EDTECH", "text": "Chegg admite impacto do ChatGPT na aquisicao de novos usuarios e anuncia reestruturacao." }
+    ]
+}

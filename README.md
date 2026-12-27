@@ -1,6 +1,175 @@
-# Prompt usado para geração da pagina
+# SAIRM — Monitor de Risco Sistêmico de IA
 
-[Systemic AI Risk Monitor](https://dalhkedu.github.io/sairm/)
+[Painel ao vivo no GitHub Pages](https://dalhkedu.github.io/sairm/)
+
+## Novidades da versão
+
+- **Interface 100% em português (pt-BR)** — todos os textos, rótulos de gráficos, feed de notícias e matriz de mercado.
+- **Catálogo ampliado de empresas** (`data/catalog.json`): 26 empresas do ecossistema de IA com perfil, segmento de atuação, ano de fundação, sede, produtos/serviços, impacto da IA e nível de risco.
+- **Camada de análise histórica**: gráfico de linha de evolução de receita por empresa, tabela comparativa por ano (com variação YoY e CAGR) e marcos cronológicos do setor — tudo filtrável por **período temporal configurável** e por seleção de empresas.
+- **Versionamento imutável de JSONs** com snapshots ISO 8601, pasta de histórico intocável e manifest de versões com carregamento da iteração mais recente por padrão e **fallback para versões anteriores** via seletor no cabeçalho.
+
+---
+
+## Estratégia de persistência: versionamento imutável de dados
+
+### Princípios
+
+1. **Nunca sobrescrever dados existentes.** Cada execução do `updater.py` cria um novo arquivo-snapshot; os anteriores permanecem byte a byte intocados.
+2. **Nomenclatura ISO 8601 temporizada.** IDs de snapshot seguem `AAAA-MM-DDTHH-MM-SSZ` (UTC). Os dois-pontos são substituídos por hífen porque são caracteres inválidos em nomes de arquivo no Windows e problemáticos em URLs — o restante preserva o formato ISO 8601 (ex.: `2026-12-27T21-11-22Z` ⇔ `2026-12-27T21:11:22Z`).
+3. **Índice de versões (manifest).** `data/manifest.json` registra todas as versões por dataset e aponta a mais recente (`latest`). O front-end carrega `latest` por padrão e permite consultar snapshots anteriores.
+4. **Compatibilidade total com GitHub Pages.** Tudo é servido como arquivo estático via `fetch()` — sem servidor, sem build step. O workflow do Actions apenas comita novos arquivos em `data/`.
+
+### Estrutura de diretórios
+
+```text
+sairm/
+├── index.html                     # UI estática (pt-BR)
+├── style.css                      # Tema "terminal" + catálogo/histórico
+├── script.js                      # Loader via manifest + renderização dinâmica
+├── updater.py                     # Coleta de dados + geração de snapshots
+├── .github/workflows/
+│   └── update_market.yml          # Cron horário: roda updater.py e comita data/
+└── data/
+    ├── manifest.json              # Índice de versões (latest + lista completa)
+    ├── catalog.json               # Catálogo mestre editável (fonte do conteúdo)
+    └── history/                   # Pasta de histórico — SOMENTE ACRESCE
+        ├── dashboard-2026-12-27T21-11-22Z.json
+        ├── catalog-2026-12-27T21-11-22Z.json
+        └── dashboard-2026-12-27T22-00-00Z.json   # (exemplo de snapshot futuro)
+```
+
+### Convenções de nomenclatura
+
+| Dataset   | Arquivo de snapshot                          | Exemplo                                   |
+| --------- | -------------------------------------------- | ----------------------------------------- |
+| dashboard | `history/dashboard-<ID>.json`                | `history/dashboard-2026-12-27T21-11-22Z.json` |
+| catalog   | `history/catalog-<ID>.json`                  | `history/catalog-2026-12-27T21-11-22Z.json`   |
+
+`<ID>` = timestamp UTC no formato `AAAA-MM-DDTHH-MM-SSZ`. Colisões de ID (execuções no mesmo segundo) são resolvidas aguardando 1s e regerando o ID.
+
+### Formato do manifest (`data/manifest.json`)
+
+```json
+{
+    "schema_version": "2.0",
+    "atualizado_em": "2026-12-27T21:11:22Z",
+    "datasets": {
+        "dashboard": {
+            "latest_id": "2026-12-27T21-11-22Z",
+            "latest": "history/dashboard-2026-12-27T21-11-22Z.json",
+            "total_versoes": 1,
+            "versoes": [
+                {
+                    "id": "2026-12-27T21-11-22Z",
+                    "path": "history/dashboard-2026-12-27T21-11-22Z.json",
+                    "criado_em": "2026-12-27T21:11:22Z",
+                    "origem": "seed",
+                    "esquema": "2.0"
+                }
+            ]
+        }
+    }
+}
+```
+
+### Resolução de versão no front-end (`script.js`)
+
+Cadeia de carregamento com degradação graciosa:
+
+1. `data/manifest.json` → resolve `datasets.<chave>.latest` → carrega o snapshot mais recente;
+2. Se o snapshot apontado falhar → tenta `data/catalog.json` / `dashboard_data.json` legado;
+3. Se o manifest não existir (deploy antigo) → usa diretamente a URL legada.
+
+O seletor **"Versão dos dados"** no cabeçalho popula as opções a partir de `datasets.dashboard.versoes`, permitindo recarregar o painel inteiro com qualquer snapshot anterior (fallback de consulta histórica). O rodapé informa o `snapshot_id` ativo e o total de versões no histórico.
+
+### Retenção
+
+- `SAIRM_MAX_SNAPSHOTS` (env do workflow, padrão `720` ≈ 30 dias com cron horário). Ao exceder, os snapshots **mais antigos** são removidos; os mantidos nunca são editados. Defina `0` para retenção ilimitada.
+
+---
+
+## Rate limiter mensal rigoroso
+
+O updater roda via cron **horário** no GitHub Actions, mas o provedor de API é limitado a **30 chamadas por ciclo mensal**. O controle é feito por estado persistido no próprio repositório (`data/manifest.json`), que sobrevive entre execuções do workflow.
+
+### Parâmetro configurável
+
+```json
+// data/manifest.json (raiz)
+{
+    "MONTHLY_REQUEST_LIMIT": 30
+}
+```
+
+Para mudar a quota (ex.: o provedor passou o limite para 50), basta editar esse valor no manifest — **nenhuma linha de lógica muda**. Um override emergencial via env `MONTHLY_REQUEST_LIMIT` no workflow também é aceito.
+
+### Distribuição proporcional dos intervalos
+
+O intervalo mínimo entre chamadas é derivado da duração real do ciclo:
+
+```
+intervalo = dias_no_mês × 86400 ÷ MONTHLY_REQUEST_LIMIT
+```
+
+| Mês        | Dias | Intervalo alvo | Chamadas/mês |
+| ---------- | ---- | -------------- | ------------ |
+| Fevereiro  | 28   | 22,40 h        | 30           |
+| Abril      | 30   | 24,00 h        | 30           |
+| Janeiro    | 31   | 24,80 h        | 30           |
+
+A quota é **exatamente 30 independentemente do número de dias**; o que muda é o espaçamento entre requisições, mantendo `quota × intervalo == duração do ciclo`.
+
+### Reset mensal e estado (`rate_limiter` no manifest)
+
+```json
+"rate_limiter": {
+    "monthly_request_limit": 30,
+    "ciclo": "2026-12",
+    "consumidas": 4,
+    "dias_no_ciclo": 31,
+    "intervalo_alvo_segundos": 89280,
+    "ultima_chamada": "2026-12-27T21:00:00Z",
+    "ultima_verificacao": "2026-12-27T22:00:00Z",
+    "registros": [
+        { "timestamp": "2026-12-27T21:00:00Z", "resultado": "sucesso",
+          "http_status": 200, "snapshot_id": "2026-12-27T21-00-00Z", "detalhe": "..." }
+    ]
+}
+```
+
+- `ciclo` = `AAAA-MM` em UTC. Quando o mês vira (primeiro dia), `consumidas` volta a **0** automaticamente.
+- `registros` mantém a auditoria dos últimos 60 eventos (`sucesso`, `erro`, `bloqueada_intervalo_minimo`, `quota_mensal_esgotada`).
+
+### Garantias contra chamadas silenciosas
+
+1. **Consumo persistido antes do disparo:** a quota é incrementada e comitada no manifest *antes* da requisição de rede — se o processo morrer no meio da chamada, o consumo já está registrado.
+2. **Toda chamada disparada termina com status:** `obter_noticias_reais()` devolve obrigatoriamente `(noticias, http_status, erro)`. Sucesso → snapshot novo + `catalog.json` re-versionado se divergente (sha256) + manifest atualizado. Erro → **snapshot de erro** com `metadata.status = "ATUALIZAÇÃO COM ERRO"` e `metadata.erros` + registro com o HTTP status real (inclusive 429).
+3. **Execuções bloqueadas não disparam rede:** não consomem quota, mas registram a tentativa (`bloqueada_intervalo_minimo` / `quota_mensal_esgotada`) — nada acontece sem deixar rastro observável.
+4. **Painel:** o hero exibe o estado ao vivo do limiter (`X/30 · ciclo · intervalo · último status HTTP`) e cada snapshot carrega `metadata.rate_limiter` com a próxima janela liberada.
+
+### Testes
+
+```bash
+python tests/test_rate_limiter.py
+```
+
+Cobre: proporcionalidade 28/30/31 dias, reset no dia 1, bloqueio da 31ª chamada, bloqueio/liberação por intervalo, quota configurável sem mudança de lógica, e o fluxo ponta a ponta (sucesso 200, bloqueio sem quota, erro de rede e HTTP 429 — todos com efeito observável).
+
+### Esquema dos dados
+
+- **dashboard**: preserva integralmente a estrutura original v1 (`metadata`, `market_ticker`, `dashboard_metrics`, `market_matrix`, `news_feed`) e acrescenta `schema_version`, `snapshot_id` e `metadata.last_updated_br`.
+- **catalog**: `empresas[]` com `ticker`, `nome`, `categoria`, `segmento`, `fundacao`, `sede`, `perfil`, `produtos[]`, `impacto_ia`, `risco`, `historico{ano→receita US$ bi}` e `marcos[]{ano,evento}`. Receitas são estimativas ilustrativas de ano-calendário para demonstração.
+
+### Como atualizar o catálogo
+
+1. Edite `data/catalog.json` (fonte mestre versionável);
+2. Gere um snapshot: `python -c "import updater, json; updater.salvar_snapshot('catalog', json.load(open('data/catalog.json', encoding='utf-8')), origem='catalogo')"`;
+3. Commit de `data/` — o manifest passa a apontar a nova versão, e a anterior permanece consultável.
+
+---
+
+# Prompt usado para geração da pagina
 
 ---
 

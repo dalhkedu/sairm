@@ -1,0 +1,517 @@
+{
+    "schema_version": "2.0",
+    "catalog_id": "2026-12-27T21-11-22Z",
+    "moeda": "USD",
+    "unidade_receita": "bilhoes",
+    "aviso": "Receitas e marcos sao estimativas ilustrativas de ano-calendario consolidadas de fontes publicas, para fins de demonstracao do painel.",
+    "categorias": {
+        "beneficiaria": "Beneficiaria Estrutural",
+        "vulneravel": "Vulneravel a Disrupcao",
+        "emergente": "Player Emergente / Especulativa"
+    },
+    "empresas": [
+        {
+            "ticker": "NVDA",
+            "nome": "NVIDIA Corporation",
+            "categoria": "beneficiaria",
+            "segmento": "Semicondutores / IA",
+            "fundacao": 1993,
+            "sede": "Santa Clara, California (EUA)",
+            "perfil": "Lideranca de fato em GPUs para treinamento e inferencia de IA. O ecossistema CUDA criou um fosso competitivo profundo, e a linha Blackwell mantem o preco medio de venda elevado.",
+            "produtos": ["Aceleradores H100/H200/Blackwell", "Placas GeForce RTX", "Plataforma CUDA", "Networking InfiniBand/NVLink", "Omniverse e Isaac"],
+            "impacto_ia": "Critico positivo",
+            "impacto_class": "text-green",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 11.7, "2020": 10.9, "2021": 16.7, "2022": 26.9, "2023": 27.0, "2024": 60.9, "2025": 130.5 },
+            "marcos": [
+                { "ano": 1999, "evento": "Lanca a GeForce 256, considerada a primeira GPU da historia." },
+                { "ano": 2006, "evento": "Lanca a arquitetura CUDA, transformando GPUs em computacao de uso geral." },
+                { "ano": 2016, "evento": "Apresenta o DGX-1, primeiro supercomputador dedicado a IA." },
+                { "ano": 2023, "evento": "Lanca o H100 e torna-se a empresa de semicondutores mais valiosa do mundo em 2024." }
+            ]
+        },
+        {
+            "ticker": "AMD",
+            "nome": "Advanced Micro Devices",
+            "categoria": "beneficiaria",
+            "segmento": "Semicondutores / IA",
+            "fundacao": 1969,
+            "sede": "Santa Clara, California (EUA)",
+            "perfil": "Principal alternativa a NVIDIA em treinamento e inferencia com a linha Instinct MI300, beneficiando-se da necessidade dos clientes de diversificar fornecedores.",
+            "produtos": ["GPU Instinct MI300/MI350", "CPU EPYC para data centers", "CPU/GPU Ryzen", "FPGA Xilinx"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 9.7, "2020": 9.8, "2021": 16.4, "2022": 23.6, "2023": 22.7, "2024": 25.8, "2025": 30.0 },
+            "marcos": [
+                { "ano": 2017, "evento": "Lanca a arquitetura EPYC, iniciando ganho agressivo de share em servidores." },
+                { "ano": 2022, "evento": "Adquire a Xilinx por US$ 49 bi, maior aquisicao da sua historia." },
+                { "ano": 2023, "evento": "Lanca o acelerador de IA MI300X para competir diretamente com o H100." }
+            ]
+        },
+        {
+            "ticker": "AVGO",
+            "nome": "Broadcom Inc.",
+            "categoria": "beneficiaria",
+            "segmento": "Semicondutores / Networking",
+            "fundacao": 1991,
+            "sede": "Palo Alto, California (EUA)",
+            "perfil": "Lideranca em chips de rede customizados (ASICs) e conectividade. Com clusters de IA acima de 100 mil GPUs, a velocidade da rede torna-se o gargalo, favorecendo a empresa.",
+            "produtos": ["ASICs de IA para hyperscalers", "Switches e PHYs de rede", "Software de infraestrutura (VMware)", "Componentes wireless"],
+            "impacto_ia": "Positivo estrutural",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 21.4, "2020": 27.1, "2021": 27.5, "2022": 38.2, "2023": 51.6, "2024": 51.6, "2025": 64.0 },
+            "marcos": [
+                { "ano": 2018, "evento": "Adquire a Qualcomm por US$ 142 bi apos bloqueio regulatorio." },
+                { "ano": 2023, "evento": "Fecha a aquisicao da VMware por US$ 69 bi, dobrando a aposta em software." }
+            ]
+        },
+        {
+            "ticker": "TSM",
+            "nome": "TSMC",
+            "categoria": "beneficiaria",
+            "segmento": "Foundry de Semicondutores",
+            "fundacao": 1987,
+            "sede": "Hsinchu, Taiwan",
+            "perfil": "Gargalo fisico global da IA: fabrica todos os chips avancados de aceleracao. Sua capacidade de empacotamento CoWoS dita o ritmo de fornecimento da industria.",
+            "produtos": ["Foundry 3nm/5nm/2nm", "Empacotamento avancado CoWoS/SoIC", "Servicos de IP e design"],
+            "impacto_ia": "Positivo critico",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 37.2, "2020": 45.0, "2021": 53.8, "2022": 75.9, "2023": 69.3, "2024": 88.0, "2025": 105.0 },
+            "marcos": [
+                { "ano": 2020, "evento": "Inicia construcao da fab de Arizona diante de riscos geopoliticos." },
+                { "ano": 2023, "evento": "Restricoes de exportacao dos EUA cortam acesso da China a nos avancados." }
+            ]
+        },
+        {
+            "ticker": "MSFT",
+            "nome": "Microsoft Corporation",
+            "categoria": "beneficiaria",
+            "segmento": "Cloud / Software / IA",
+            "fundacao": 1975,
+            "sede": "Redmond, Washington (EUA)",
+            "perfil": "Hyperscaler que transformou Capex de IA em receita Azure. A associacao com a OpenAI e o Copilot criam o principal caso de monetizacao de GenAI em escala empresarial.",
+            "produtos": ["Azure e Azure AI", "Microsoft 365 Copilot", "Windows", "LinkedIn e GitHub", "Xbox/Activision Blizzard"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 125.8, "2020": 143.0, "2021": 168.1, "2022": 198.3, "2023": 211.9, "2024": 245.1, "2025": 281.0 },
+            "marcos": [
+                { "ano": 2019, "evento": "Anuncia investimento de US$ 1 bi na OpenAI." },
+                { "ano": 2023, "evento": "Integra o ChatGPT ao Bing e lanca o Copilot para Microsoft 365." },
+                { "ano": 2023, "evento": "Reestrutura a parceria com a OpenAI e fecha a aquisicao da Activision Blizzard." }
+            ]
+        },
+        {
+            "ticker": "GOOGL",
+            "nome": "Alphabet (Google)",
+            "categoria": "beneficiaria",
+            "segmento": "Cloud / Busca / IA",
+            "fundacao": 1998,
+            "sede": "Mountain View, California (EUA)",
+            "perfil": "Detentora do Google Research e do TPU, compete na fronteira de modelos com Gemini enquanto protege o negocio de busca, seu principal gerador de caixa, da disrupcao conversacional.",
+            "produtos": ["Google Cloud e TPU", "Gemini", "Busca e YouTube", "Android", "DeepMind"],
+            "impacto_ia": "Positivo alto / canibalizacao de busca",
+            "impacto_class": "text-amber",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 161.9, "2020": 182.5, "2021": 257.6, "2022": 282.8, "2023": 307.4, "2024": 350.0, "2025": 395.0 },
+            "marcos": [
+                { "ano": 2017, "evento": "Publica o paper 'Attention Is All You Need', base das arquiteturas Transformer." },
+                { "ano": 2023, "evento": "Lanca o Bard (depois Gemini) em resposta ao ChatGPT." },
+                { "ano": 2024, "evento": "Veredito antitruste confirma monopolio ilegal na busca nos EUA." }
+            ]
+        },
+        {
+            "ticker": "AMZN",
+            "nome": "Amazon.com Inc.",
+            "categoria": "beneficiaria",
+            "segmento": "Cloud / E-commerce / IA",
+            "fundacao": 1994,
+            "sede": "Seattle, Washington (EUA)",
+            "perfil": "Maior hyperscaler por receita (AWS), investe em Trainium/Inferencia propria e na Anthropic. O varejo digital financia a expansao de data centers.",
+            "produtos": ["AWS e Bedrock", "Marketplace", "Alexa", "Kuiper", "Retail media"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 280.5, "2020": 386.1, "2021": 469.8, "2022": 514.0, "2023": 574.8, "2024": 638.0, "2025": 700.0 },
+            "marcos": [
+                { "ano": 2006, "evento": "Lanca o AWS, criando a categoria de computacao em nuvem." },
+                { "ano": 2023, "evento": "Aumenta investimento na Anthropic para mais de US$ 8 bi." }
+            ]
+        },
+        {
+            "ticker": "META",
+            "nome": "Meta Platforms",
+            "categoria": "beneficiaria",
+            "segmento": "Social / IA / Metaverso",
+            "fundacao": 2004,
+            "sede": "Menlo Park, California (EUA)",
+            "perfil": "Aposta em IA de codigo aberto (Llama) e em supercomputing de treinamento para recomendar conteudo, anuncios e, futuramente, realidade aumentada.",
+            "produtos": ["Facebook, Instagram, WhatsApp", "Llama (modelos abertos)", "Meta AI", "Reality Labs/Quest"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 70.7, "2020": 86.0, "2021": 117.9, "2022": 116.6, "2023": 134.9, "2024": 164.5, "2025": 195.0 },
+            "marcos": [
+                { "ano": 2021, "evento": "Renomeia-se Meta e dobra a aposta no metaverso." },
+                { "ano": 2023, "evento": "Lanca a familia de modelos abertos Llama, mudando a estratégia de IA." }
+            ]
+        },
+        {
+            "ticker": "ORCL",
+            "nome": "Oracle Corporation",
+            "categoria": "beneficiaria",
+            "segmento": "Cloud / Banco de Dados",
+            "fundacao": 1977,
+            "sede": "Austin, Texas (EUA)",
+            "perfil": "Legacy de bancos de dados que migrou para a nuvem OCI e tornou-se provedor de capacidade de GPU para IA, com contratos bilionarios de backlog (RPO) liderados pela OpenAI.",
+            "produtos": ["Oracle Cloud Infrastructure", "Banco de dados Oracle", "Aplicativos SaaS (Fusion/NetSuite)"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 39.0, "2020": 39.0, "2021": 40.5, "2022": 42.4, "2023": 49.9, "2024": 52.9, "2025": 57.4 },
+            "marcos": [
+                { "ano": 2023, "evento": "OCI torna-se provedor de nuvem para treinamento da OpenAI." },
+                { "ano": 2025, "evento": "RPO (contratos futuros) explode para centenas de bilhoes com deals de IA." }
+            ]
+        },
+        {
+            "ticker": "VRT",
+            "nome": "Vertiv Holdings",
+            "categoria": "beneficiaria",
+            "segmento": "Infraestrutura de Data Center",
+            "fundacao": 1946,
+            "sede": "Columbus, Ohio (EUA)",
+            "perfil": "Lideranca global em energia critica e gerenciamento termico. A transicao para liquid cooling em racks de alta densidade e um vento de cauda secular.",
+            "produtos": ["UPS e distribuicao de energia", "Refrigeracao a liquido e ar", "Servicos de data center"],
+            "impacto_ia": "Positivo estrutural",
+            "impacto_class": "text-green",
+            "risco": "Baixo",
+            "risco_class": "risk-low",
+            "historico": { "2019": 4.2, "2020": 4.1, "2021": 4.7, "2022": 5.9, "2023": 7.1, "2024": 8.0, "2025": 9.2 },
+            "marcos": [
+                { "ano": 2020, "evento": "Abre capital na NYSE apos gestao da Blackstone." },
+                { "ano": 2024, "evento": "Backlog dobra com demanda de liquid cooling para clusters de IA." }
+            ]
+        },
+        {
+            "ticker": "ANET",
+            "nome": "Arista Networks",
+            "categoria": "beneficiaria",
+            "segmento": "Redes / Data Center",
+            "fundacao": 2004,
+            "sede": "Santa Clara, California (EUA)",
+            "perfil": "Switches Ethernet de alta velocidade para fabric de IA, competindo com InfiniBand da NVIDIA ao apostar na padronizacao Ethernet em redes back-end.",
+            "produtos": ["Switches 400/800G", "EOS (sistema operacional de rede)", "CloudVision"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 2.4, "2020": 2.7, "2021": 3.6, "2022": 4.8, "2023": 5.8, "2024": 7.0, "2025": 7.9 },
+            "marcos": [
+                { "ano": 2014, "evento": "IPO na NYSE apos disputa judicial com a Cisco." },
+                { "ano": 2023, "evento": "Torna-se fornecedora-chave de fabric Ethernet para clusters de IA." }
+            ]
+        },
+        {
+            "ticker": "CEG",
+            "nome": "Constellation Energy",
+            "categoria": "beneficiaria",
+            "segmento": "Energia / Nuclear",
+            "fundacao": 2011,
+            "sede": "Baltimore, Maryland (EUA)",
+            "perfil": "Operadora da maior frota nuclear dos EUA. Tornou-se proxy de IA ao assinar fornecimento dedicado de energia para data centers, incluindo a reativacao de Three Mile Island.",
+            "produtos": ["Geracao nuclear, eolica e solar", "Venda de energia PJM", "Servicos a grandes clientes"],
+            "impacto_ia": "Positivo estrutural",
+            "impacto_class": "text-green",
+            "risco": "Baixo/Medio",
+            "risco_class": "risk-low",
+            "historico": { "2019": 21.5, "2020": 20.4, "2021": 20.7, "2022": 22.9, "2023": 23.1, "2024": 23.5, "2025": 25.0 },
+            "marcos": [
+                { "ano": 2022, "evento": "Spin-off da Exelon como empresa independente de energia." },
+                { "ano": 2024, "evento": "Acordo com a Microsoft para reativar Three Mile Island (Crane Clean Energy Center)." }
+            ]
+        },
+        {
+            "ticker": "VST",
+            "nome": "Vistra Corp",
+            "categoria": "beneficiaria",
+            "segmento": "Energia / Geração Independente",
+            "fundacao": 2016,
+            "sede": "Irving, Texas (EUA)",
+            "perfil": "Maior geradora independente de energia dos EUA, com forte exposicao ao mercado PJM (hub de data centers) e portfolio nuclear + gas natural.",
+            "produtos": ["Geracao nuclear, gas e carvao", "Comercializacao varejista", "Armazenamento em baterias"],
+            "impacto_ia": "Positivo alto",
+            "impacto_class": "text-green",
+            "risco": "Medio",
+            "risco_class": "risk-med",
+            "historico": { "2019": 9.9, "2020": 8.8, "2021": 11.7, "2022": 21.8, "2023": 16.8, "2024": 16.5, "2025": 18.0 },
+            "marcos": [
+                { "ano": 2020, "evento": "Adquire a TXU Energy e consolida o varejo eletrico no Texas." },
+                { "ano": 2024, "evento": "Preco da acao multiplica por 5x com a tese de energia para IA." }
+            ]
+        },
+        {
+            "ticker": "OKLO",
+            "nome": "Oklo Inc.",
+            "categoria": "emergente",
+            "segmento": "Energia / SMR (reatores modulares)",
+            "fundacao": 2013,
+            "sede": "Glendale, Idaho (EUA)",
+            "perfil": "Fronteira especulativa dos pequenos reatores modulares, apoiada por Sam Altman. Visa instalar micro-reatores em campus de data centers, contornando gargalos de transmissao.",
+            "produtos": ["Reator Aurora (fast reactor)", "Combustivel HALEU", "Projetos power-as-a-service"],
+            "impacto_ia": "Potencial alto (pre-receita)",
+            "impacto_class": "text-amber",
+            "risco": "Extremo",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.0, "2020": 0.0, "2021": 0.0, "2022": 0.0, "2023": 0.0, "2024": 0.0, "2025": 0.01 },
+            "marcos": [
+                { "ano": 2021, "evento": "Sam Altman torna-se principal acionista via Altaba." },
+                { "ano": 2024, "evento": "Abre capital via SPAC (AltC) e anuncia contrato com o Departamento de Energia." }
+            ]
+        },
+        {
+            "ticker": "SMR",
+            "nome": "NuScale Power",
+            "categoria": "emergente",
+            "segmento": "Energia / SMR (reatores modulares)",
+            "fundacao": 2007,
+            "sede": "Tigard, Oregon (EUA)",
+            "perfil": "Unica empresa com design de SMR aprovado pela NRC. O projeto original de Utah foi cancelado por custos, mas a tese de energia firme para IA reacendeu o interesse.",
+            "produtos": ["Reator VoYGR (antigo 77MWe)", "Licenciamento de tecnologia", "Engenharia de projetos"],
+            "impacto_ia": "Potencial medio (pre-receita)",
+            "impacto_class": "text-amber",
+            "risco": "Extremo",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.0, "2020": 0.0, "2021": 0.0, "2022": 0.0, "2023": 0.02, "2024": 0.05, "2025": 0.1 },
+            "marcos": [
+                { "ano": 2022, "evento": "Cancelamento do projeto UAMPS em Idaho apos alta de custos." },
+                { "ano": 2023, "evento": "Abre capital via SPAC e a acao sobe com a tese nuclear-IA em 2024." }
+            ]
+        },
+        {
+            "ticker": "CRWV",
+            "nome": "CoreWeave",
+            "categoria": "emergente",
+            "segmento": "Cloud de GPU / IA",
+            "fundacao": 2017,
+            "sede": "Livingston, Nova Jersey (EUA)",
+            "perfil": "Cloud especializada em GPU que virou 'darling' da infraestrutura de IA, com contratos com OpenAI, Microsoft e Nvidia. IPO em 2025 expôs alavancagem elevada e circularidade de receitas.",
+            "produtos": ["Aluguel de clusters H100/GB200", "Plataforma SUNK (orquestracao)", "Contratos de capacidade de longo prazo"],
+            "impacto_ia": "Positivo alto (circular)",
+            "impacto_class": "text-amber",
+            "risco": "Extremo",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.0, "2020": 0.02, "2021": 0.2, "2022": 0.8, "2023": 1.9, "2024": 5.1, "2025": 12.0 },
+            "marcos": [
+                { "ano": 2017, "evento": "Fundada como mineradora de Ethereum (Atlantic Crypto)." },
+                { "ano": 2021, "evento": "Pivota para cloud de GPU apos o fim da prova de trabalho." },
+                { "ano": 2025, "evento": "IPO na Nasdaq avaliado acima de US$ 20 bi." }
+            ]
+        },
+        {
+            "ticker": "OPENAI",
+            "nome": "OpenAI",
+            "categoria": "emergente",
+            "segmento": "Fundacao de Modelos / IA Generativa",
+            "fundacao": 2015,
+            "sede": "Sao Francisco, California (EUA)",
+            "perfil": "Autora do ChatGPT e epicentro do ciclo de investimento. Estrutura de 'capped profit' com controle da Microsoft; avaliacoes acima de US$ 300 bi e buraco de financiamento estimado em US$ 207 bi ate 2030 (HSBC).",
+            "produtos": ["ChatGPT", "API de modelos GPT/o-series", "Sora", "DALL-E", "Assistentes empresariais"],
+            "impacto_ia": "Definidor do ciclo",
+            "impacto_class": "text-amber",
+            "risco": "Extremo",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.03, "2020": 0.22, "2021": 1.2, "2022": 1.6, "2023": 2.2, "2024": 3.7, "2025": 12.0 },
+            "marcos": [
+                { "ano": 2015, "evento": "Fundada como laboratorio de pesquisa sem fins lucrativos." },
+                { "ano": 2020, "evento": "Lanca GPT-3, encerrando o modelo de acesso aberto." },
+                { "ano": 2022, "evento": "Lancamento do ChatGPT: 100 milhoes de usuarios em 2 meses." },
+                { "ano": 2024, "evento": "Reestruturacao em PBC com nova rodada de capitais." }
+            ]
+        },
+        {
+            "ticker": "ANTHRO",
+            "nome": "Anthropic",
+            "categoria": "emergente",
+            "segmento": "Fundacao de Modelos / IA Generativa",
+            "fundacao": 2021,
+            "sede": "Sao Francisco, California (EUA)",
+            "perfil": "Fundada por ex-membros da OpenAI, posiciona-se em IA 'segura' para empresas. Recebeu investimentos massivos de Google e Amazon, alimentando a tese de circularidade de receitas.",
+            "produtos": ["Modelos Claude", "API empresarial", "Claude Code"],
+            "impacto_ia": "Definidor do ciclo",
+            "impacto_class": "text-amber",
+            "risco": "Extremo",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.0, "2020": 0.0, "2021": 0.0, "2022": 0.01, "2023": 0.1, "2024": 1.0, "2025": 3.0 },
+            "marcos": [
+                { "ano": 2021, "evento": "Ex-parceiros da OpenAI fundam a empresa." },
+                { "ano": 2023, "evento": "Google investe US$ 2 bi; Amazon inicia aportes que somam US$ 8 bi." }
+            ]
+        },
+        {
+            "ticker": "CHGG",
+            "nome": "Chegg Inc.",
+            "categoria": "vulneravel",
+            "segmento": "EdTech",
+            "fundacao": 2005,
+            "sede": "Santa Clara, California (EUA)",
+            "perfil": "O 'canario na mina de carvao' da disrupcao da GenAI: o modelo de assinatura para respostas de tarefas colapsou quando o ChatGPT passou a oferecer o servico gratuitamente. Perda de mais de 90% do valor de mercado desde o pico.",
+            "produtos": ["Assistencia em tarefas e tutoria", "Chegg Skills", "Aluguel de livros"],
+            "impacto_ia": "Negativo existencial",
+            "impacto_class": "text-red",
+            "risco": "Extremo",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.64, "2020": 0.76, "2021": 0.77, "2022": 0.78, "2023": 0.77, "2024": 0.59, "2025": 0.4 },
+            "marcos": [
+                { "ano": 2013, "evento": "IPO na NYSE." },
+                { "ano": 2023, "evento": "Gestao admite impacto do ChatGPT na aquisicao de usuarios; acao despenca." },
+                { "ano": 2024, "evento": "Demissoes em massa e reestruturacao para sobrevivencia." }
+            ]
+        },
+        {
+            "ticker": "COUR",
+            "nome": "Coursera",
+            "categoria": "vulneravel",
+            "segmento": "EdTech",
+            "fundacao": 2012,
+            "sede": "Mountain View, California (EUA)",
+            "perfil": "Plataforma de cursos universitarios enfrenta commoditizacao do conteudo; migra para treinamentos corporativos B2B, onde certificacao e curadoria ainda agregam valor.",
+            "produtos": ["Cursos e graduacoes online", "Coursera for Business", "Certificados profissionais"],
+            "impacto_ia": "Negativo medio",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.3, "2020": 0.49, "2021": 0.61, "2022": 0.64, "2023": 0.67, "2024": 0.72, "2025": 0.76 },
+            "marcos": [
+                { "ano": 2021, "evento": "IPO na NYSE no pico da tese de educacao online." },
+                { "ano": 2023, "evento": "Lanca assistente de aprendizado com IA e corta pessoal." }
+            ]
+        },
+        {
+            "ticker": "UDMY",
+            "nome": "Udemy",
+            "categoria": "vulneravel",
+            "segmento": "EdTech / Marketplace",
+            "fundacao": 2010,
+            "sede": "San Francisco, California (EUA)",
+            "perfil": "Marketplace de cursos praticos pressionado por conteudo gerado por IA; aposta em Udemy Business para clientes corporativos.",
+            "produtos": ["Marketplace de cursos", "Udemy Business", "Labs praticos"],
+            "impacto_ia": "Negativo medio",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.46, "2020": 0.66, "2021": 0.64, "2022": 0.62, "2023": 0.69, "2024": 0.74, "2025": 0.78 },
+            "marcos": [
+                { "ano": 2021, "evento": "IPO na NYSE." },
+                { "ano": 2024, "evento": "Adquire a Skillsoft para consolidar treinamentos corporativos." }
+            ]
+        },
+        {
+            "ticker": "CNXC",
+            "nome": "Concentrix Corporation",
+            "categoria": "vulneravel",
+            "segmento": "BPO / Servicos",
+            "fundacao": 2014,
+            "sede": "Newark, California (EUA)",
+            "perfil": "Gigante de terceirizacao de atendimento que citou 'investimentos em IA' como causa de compressao de margens. A canibalizacao defensiva reduz barreiras e permite que clientes internalizem o atendimento.",
+            "produtos": ["Contact centers terceirizados", "CX digital", "Moderação de conteudo"],
+            "impacto_ia": "Negativo secular",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 1.9, "2020": 2.3, "2021": 3.6, "2022": 4.3, "2023": 4.4, "2024": 4.4, "2025": 4.5 },
+            "marcos": [
+                { "ano": 2021, "evento": "Adquire a Conduent por US$ 1,1 bi." },
+                { "ano": 2024, "evento": "Guidance de margem revisado para baixo por automacao de IA." }
+            ]
+        },
+        {
+            "ticker": "EPAM",
+            "nome": "EPAM Systems",
+            "categoria": "vulneravel",
+            "segmento": "Consultoria de TI",
+            "fundacao": 1993,
+            "sede": "Newtown, Pennsylvania (EUA)",
+            "perfil": "Consultoria dependente de faturamento por hora-homem: se a IA reduz o esforco de projetos em 30%, a receita cai proporcionalmente ate que o volume compense.",
+            "produtos": ["Engenharia de software sob demanda", "Transformacao digital", "Cloud e data"],
+            "impacto_ia": "Negativo alto",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 2.6, "2020": 3.1, "2021": 3.6, "2022": 4.7, "2023": 4.8, "2024": 4.5, "2025": 4.6 },
+            "marcos": [
+                { "ano": 2010, "evento": "IPO na NYSE." },
+                { "ano": 2022, "evento": "Desinveste da Russia/Bielorussia apos invasao da Ucrania." }
+            ]
+        },
+        {
+            "ticker": "GLOB",
+            "nome": "Globant S.A.",
+            "categoria": "vulneravel",
+            "segmento": "Consultoria de TI",
+            "fundacao": 2003,
+            "sede": "Buenos Aires, Argentina",
+            "perfil": "Consultoria digital latino-americana com modelo de 'hub de talento'; exposta a deflacao de precos de servicos por hora provocada por ferramentas de coding com IA.",
+            "produtos": ["Desenvolvimento de software", "Digiux (design)", "Servicios de IA e cloud"],
+            "impacto_ia": "Negativo medio",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.9, "2020": 1.2, "2021": 1.7, "2022": 2.3, "2023": 2.6, "2024": 2.8, "2025": 3.0 },
+            "marcos": [
+                { "ano": 2014, "evento": "IPO na NYSE." },
+                { "ano": 2023, "evento": "Lanca plataforma interna de IA generativa para entregas." }
+            ]
+        },
+        {
+            "ticker": "FVRR",
+            "nome": "Fiverr International",
+            "categoria": "vulneravel",
+            "segmento": "Gig Economy / Freelance",
+            "fundacao": 2010,
+            "sede": "Tel Aviv, Israel",
+            "perfil": "Marketplace de servicos simples (traducao, SEO, logos) diretamente dizimado pela GenAI; tenta pivotar para 'AI-first' com talentos especializados.",
+            "produtos": ["Marketplace freelance", "Fiverr Pro", "Ferramentas de IA (Fiverr Go)"],
+            "impacto_ia": "Negativo alto",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.21, "2020": 0.29, "2021": 0.3, "2022": 0.32, "2023": 0.33, "2024": 0.37, "2025": 0.4 },
+            "marcos": [
+                { "ano": 2019, "evento": "IPO na NYSE." },
+                { "ano": 2024, "evento": "Cortes de pessoal e reposicionamento 'AI-first'." }
+            ]
+        },
+        {
+            "ticker": "UPWK",
+            "nome": "Upwork Inc.",
+            "categoria": "vulneravel",
+            "segmento": "Gig Economy / Freelance",
+            "fundacao": 2015,
+            "sede": "Palo Alto, California (EUA)",
+            "perfil": "Maior plataforma de freelance por volume; resiste melhor ao focar em contratos longos e clientes enterprise, mas o crescimento do GSV segue pressionado pela substituicao de tarefas.",
+            "produtos": ["Marketplace freelance", "Upwork Enterprise", "Boosted jobs com IA"],
+            "impacto_ia": "Misto/negativo",
+            "impacto_class": "text-red",
+            "risco": "Alto",
+            "risco_class": "risk-high",
+            "historico": { "2019": 0.33, "2020": 0.46, "2021": 0.53, "2022": 0.59, "2023": 0.63, "2024": 0.72, "2025": 0.76 },
+            "marcos": [
+                { "ano": 2015, "evento": "Fusao entre Elance e oDesk cria a Upwork." },
+                { "ano": 2018, "evento": "IPO na Nasdaq." }
+            ]
+        }
+    ]
+}

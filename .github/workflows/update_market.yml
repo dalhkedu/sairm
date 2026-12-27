@@ -1,7 +1,10 @@
-name: Update SAIRM Data
+name: Atualizar Dados SAIRM
 
 on:
   schedule:
+    # O cron horário é apenas a "varredura"; o rate limiter mensal em
+    # updater.py + data/manifest.json (MONTHLY_REQUEST_LIMIT = 30) decide
+    # se a chamada de rede é disparada ou adiada para a próxima janela.
     - cron: '0 * * * *'
   workflow_dispatch:
 
@@ -21,18 +24,19 @@ jobs:
         with:
           python-version: '3.9'
 
-      - name: Instalar dependencias
+      - name: Instalar dependências
         run: pip install yfinance requests
 
-      - name: Rodar script de atualização
+      - name: Rodar script de atualização (gera snapshot imutável + manifest)
         env:
             ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
+            SAIRM_MAX_SNAPSHOTS: '720'
         run: python updater.py
 
-      - name: Commit e Push das mudanças
+      - name: Commit e Push dos snapshots versionados
         run: |
           git config --global user.name 'SAIRM Bot'
           git config --global user.email 'desenvolvimento@sousenior.dev.br'
-          git add dashboard_data.json
-          git commit -m "Atualização automática de mercado: $(date)" || exit 0
+          git add data/
+          git commit -m "snapshot: dashboard $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
           git push

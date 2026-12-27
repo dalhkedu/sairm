@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAIRM - Systemic AI Risk Monitor</title>
+    <title>SAIRM - Monitor de Risco Sistêmico de IA</title>
+    <meta name="description"
+        content="Painel de monitoramento do ciclo de investimento em IA, risco de bolha especulativa, catálogo de empresas e análise histórica do mercado.">
     <link rel="stylesheet" href="style.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -17,7 +19,7 @@
     <!-- Header Ticker -->
     <div class="ticker-wrap">
         <div class="ticker" id="ticker-content">
-            <!-- Ticker items will be injected by JS -->
+            <!-- Itens do ticker injetados via JS -->
         </div>
     </div>
 
@@ -26,14 +28,23 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-title">
-                <h1><i class="fas fa-radiation-alt"></i> SAIRM Dashboard</h1>
-                <p>Systemic AI Risk Monitor // Investment Cycle & Speculative Bubble Tracker</p>
+                <h1><i class="fas fa-radiation-alt"></i> Painel SAIRM</h1>
+                <p>Monitor de Risco Sistêmico de IA // Ciclo de Investimento & Rastreador de Bolha Especulativa</p>
             </div>
             <div class="minsky-clock">
-                <div style="color: var(--text-muted); font-size: 0.8rem;">CURRENT DIAGNOSIS (MINSKY CLOCK)</div>
-                <div class="clock-phase">EUPHORIA PHASE</div>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">DIAGNÓSTICO ATUAL (RELÓGIO DE MINSKY)</div>
+                <div class="clock-phase">FASE DE EUFORIA</div>
                 <div style="margin-top: 5px; font-size: 0.7rem; color: var(--text-muted);">
-                    Data Updated: <span id="last-updated">--</span>
+                    Dados atualizados em: <span id="last-updated">--</span>
+                </div>
+                <div style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);">
+                    <label for="version-select">Versão dos dados:</label>
+                    <select id="version-select" class="version-select">
+                        <option value="latest">Mais recente (padrão)</option>
+                    </select>
+                </div>
+                <div id="rate-limiter-info" class="rate-info">
+                    Rate limiter: carregando...
                 </div>
             </div>
         </section>
@@ -41,82 +52,168 @@
         <!-- Main Dashboard -->
         <main class="dashboard-grid">
 
-            <!-- Indicator A: CER -->
+            <!-- Indicador A: CER -->
             <div class="card">
                 <div class="card-header">
-                    <span class="card-title">CAPEX EFFICIENCY RATIO (CER)</span>
+                    <span class="card-title">ÍNDICE DE EFICIÊNCIA DE CAPEX (CER)</span>
                     <span class="card-value text-amber" id="cer-value">0.48</span>
                 </div>
                 <canvas id="chart-cer"></canvas>
                 <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
-                    <i class="fas fa-exclamation-triangle text-amber"></i> Alert: Value < 0.5 indicates diminishing
-                        returns on AI Hardware investment. </div>
+                    <i class="fas fa-exclamation-triangle text-amber"></i> Alerta: valor abaixo de 0,5 indica retornos
+                    decrescentes sobre o investimento em hardware de IA.
                 </div>
+            </div>
 
-                <!-- Indicator B: RCI -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">REVENUE CIRCULARITY (RCI)</span>
-                        <span class="card-value text-red" id="rci-value">0.89</span>
-                    </div>
-                    <canvas id="chart-rci"></canvas>
-                    <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
-                        <i class="fas fa-circle-notch fa-spin text-red"></i> High Correlation: Cloud revenue highly
-                        dependent on VC funding flows.
-                    </div>
+            <!-- Indicador B: RCI -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">CIRCULARIDADE DE RECEITA (RCI)</span>
+                    <span class="card-value text-red" id="rci-value">0.89</span>
                 </div>
+                <canvas id="chart-rci"></canvas>
+                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="fas fa-circle-notch fa-spin text-red"></i> Alta correlação: receita de nuvem fortemente
+                    dependente dos fluxos de capital de VC.
+                </div>
+            </div>
 
-                <!-- Indicator C: HSD -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">HARDWARE-SOFTWARE DIVERGENCE</span>
-                        <span class="card-value text-red">+24.5%</span>
-                    </div>
-                    <canvas id="chart-hsd"></canvas>
+            <!-- Indicador C: HSD -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">DIVERGÊNCIA HARDWARE-SOFTWARE</span>
+                    <span class="card-value text-red">+24,5%</span>
                 </div>
+                <canvas id="chart-hsd"></canvas>
+            </div>
 
-                <!-- Indicator D: Energy Stress -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">ENERGY STRESS MONITOR</span>
-                        <span class="card-value text-green">CRITICAL</span>
-                    </div>
-                    <canvas id="chart-energy"></canvas>
+            <!-- Indicador D: Estresse Energético -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">MONITOR DE ESTRESSE ENERGÉTICO</span>
+                    <span class="card-value text-green">CRÍTICO</span>
                 </div>
+                <canvas id="chart-energy"></canvas>
+            </div>
 
         </main>
 
         <!-- News Feed -->
         <aside class="news-feed">
             <div class="news-header">
-                <i class="fas fa-satellite-dish"></i> INTELLIGENCE FEED
+                <i class="fas fa-satellite-dish"></i> FLUXO DE INTELIGÊNCIA
             </div>
             <div id="news-container">
-                <!-- News items injected by JS -->
+                <!-- Itens de notícias injetados via JS -->
             </div>
         </aside>
 
-        <!-- Opportunities Table -->
+        <!-- Matriz de Mercado -->
         <section class="table-section">
             <div class="card-header" style="border:none;">
-                <span class="card-title" style="color: var(--neon-green);">MARKET MATRIX: BENEFICIARIES VS
-                    VICTIMS</span>
+                <span class="card-title" style="color: var(--neon-green);">MATRIZ DE MERCADO: BENEFICIÁRIAS VS
+                    VÍTIMAS</span>
             </div>
             <table>
                 <thead>
                     <tr>
                         <th>Ticker</th>
-                        <th>Company</th>
-                        <th>Category</th>
-                        <th>AI Impact</th>
-                        <th>Risk Level</th>
+                        <th>Empresa</th>
+                        <th>Categoria</th>
+                        <th>Impacto da IA</th>
+                        <th>Nível de Risco</th>
                     </tr>
                 </thead>
                 <tbody id="table-body">
-                    <!-- Table rows injected by JS -->
+                    <!-- Linhas da tabela injetadas via JS -->
                 </tbody>
             </table>
         </section>
+
+        <!-- Catálogo Ampliado de Empresas -->
+        <section class="catalog-section" id="catalogo">
+            <div class="card-header" style="border:none;">
+                <span class="card-title" style="color: var(--neon-amber);">
+                    <i class="fas fa-building"></i> CATÁLOGO DE EMPRESAS DO ECOSSISTEMA DE IA
+                </span>
+                <span class="card-value text-muted" id="catalog-count" style="font-size:0.8rem;"></span>
+            </div>
+            <div class="catalog-controls">
+                <input type="search" id="catalog-search" placeholder="Buscar por nome, ticker ou produto..."
+                    aria-label="Buscar empresas">
+                <select id="catalog-segment-filter" aria-label="Filtrar por segmento">
+                    <option value="">Todos os segmentos</option>
+                </select>
+                <select id="catalog-category-filter" aria-label="Filtrar por categoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+            <div class="catalog-grid" id="catalog-grid">
+                <!-- Cards de empresas injetados via JS -->
+            </div>
+        </section>
+
+        <!-- Análise Histórica -->
+        <section class="history-section" id="historico">
+            <div class="card-header" style="border:none;">
+                <span class="card-title" style="color: var(--neon-green);">
+                    <i class="fas fa-chart-line"></i> ANÁLISE HISTÓRICA — EMPRESAS & MERCADO
+                </span>
+            </div>
+
+            <div class="history-controls">
+                <div class="control-group">
+                    <label for="history-start">Período inicial</label>
+                    <select id="history-start"></select>
+                </div>
+                <div class="control-group">
+                    <label for="history-end">Período final</label>
+                    <select id="history-end"></select>
+                </div>
+                <div class="control-group companies-picker">
+                    <label>Empresas comparadas</label>
+                    <div id="history-companies" class="chip-list">
+                        <!-- Chips de seleção injetados via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">EVOLUÇÃO DE RECEITA ANUAL (US$ BI)</span>
+                    </div>
+                    <canvas id="chart-history"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">MARCOS CRONOLÓGICOS DO SETOR</span>
+                    </div>
+                    <div class="timeline" id="timeline-container">
+                        <!-- Marcos injetados via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px; overflow-x: auto;">
+                <div class="card-header">
+                    <span class="card-title">TABELA COMPARATIVA POR ANO (RECEITA, US$ BI)</span>
+                    <span class="card-value text-muted" style="font-size: 0.75rem;" id="history-range-label"></span>
+                </div>
+                <table id="history-table">
+                    <thead>
+                        <tr id="history-thead-row"></tr>
+                    </thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="site-footer">
+            <span id="footer-version">Carregando versão dos dados...</span>
+            <span>SAIRM — Monitor de Risco Sistêmico de IA · GitHub Pages · Dados versionados de forma imutável</span>
+        </footer>
 
     </div>
 
